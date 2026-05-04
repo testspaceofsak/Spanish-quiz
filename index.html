@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Spanish MCQ Quiz</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f2f2f2;
+    text-align: center;
+    padding: 20px;
+}
+.container {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 500px;
+    margin: auto;
+}
+button {
+    display: block;
+    margin: 10px auto;
+    padding: 10px;
+    width: 80%;
+    cursor: pointer;
+}
+.correct { background: #90ee90; }
+.wrong { background: #ff7f7f; }
+#next { margin-top: 15px; }
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>Spanish Full MCQ Practice</h2>
+    <p id="score">Score: 0</p>
+    <h3 id="question"></h3>
+    <div id="options"></div>
+    <p id="result"></p>
+    <button id="next">Next</button>
+</div>
+
+<script>
+
+const questions = [
+
+/* SER / ESTAR / TENER (8) */
+{q:"Yo ___ estudiante.",o:["soy","estoy","tengo","es"],a:"soy",
+exp:"I am a student. → Identity uses 'ser'."},
+
+{q:"Ella ___ en casa.",o:["es","está","tiene","soy"],a:"está",
+exp:"She is at home. → Location uses 'estar'."},
+
+{q:"Nosotros ___ hambre.",o:["somos","tenemos","estamos","soy"],a:"tenemos",
+exp:"We are hungry. → 'tener hambre' expression."},
+
+{q:"Él ___ médico.",o:["es","está","tiene","soy"],a:"es",
+exp:"He is a doctor. → Profession uses 'ser'."},
+
+{q:"El café ___ caliente.",o:["es","está","tiene","soy"],a:"está",
+exp:"The coffee is hot. → Temporary condition."},
+
+{q:"Yo ___ 20 años.",o:["soy","tengo","estoy","es"],a:"tengo",
+exp:"I am 20 years old. → Age uses 'tener'."},
+
+{q:"Madrid ___ en España.",o:["es","está","tiene","soy"],a:"está",
+exp:"Madrid is in Spain. → Location."},
+
+{q:"Ellos ___ amigos.",o:["son","están","tienen","soy"],a:"son",
+exp:"They are friends. → Relationship uses 'ser'."},
+
+/* INTERROGATIVES (5) */
+{q:"¿___ es tu nombre?",o:["Qué","Cuál","Dónde","Cuándo"],a:"Cuál",
+exp:"What is your name? → 'Cuál' for identification."},
+
+{q:"¿___ vives?",o:["Qué","Quién","Dónde","Cuándo"],a:"Dónde",
+exp:"Where do you live? → place question."},
+
+{q:"¿___ hora es?",o:["Qué","Cuál","Dónde","Cuándo"],a:"Qué",
+exp:"What time is it? → uses 'qué'."},
+
+{q:"¿___ viene?",o:["Qué","Quién","Dónde","Cuándo"],a:"Quién",
+exp:"Who is coming?"},
+
+{q:"¿___ estudias?",o:["Por qué","Qué","Dónde","Cuándo"],a:"Por qué",
+exp:"Why do you study?"},
+
+/* NUMBERS (5) */
+{q:"15 =",o:["quince","diez","catorce","veinte"],a:"quince",
+exp:"15 = fifteen."},
+
+{q:"30 =",o:["veinte","treinta","trece","cuarenta"],a:"treinta",
+exp:"30 = thirty."},
+
+{q:"21 =",o:["veintiuno","veinte uno","veinte y uno","ventiuno"],a:"veintiuno",
+exp:"21 = twenty-one."},
+
+{q:"100 =",o:["cien","ciento","cienos","cienta"],a:"cien",
+exp:"100 = hundred."},
+
+{q:"45 =",o:["cuarenta y cinco","cuarenta cinco","cinco cuarenta","cuarenta y cinco"],a:"cuarenta y cinco",
+exp:"45 = forty-five."},
+
+/* ARTICLES (5) */
+{q:"___ casa",o:["el","la","los","las"],a:"la",
+exp:"The house → feminine noun."},
+
+{q:"___ libros",o:["el","la","los","las"],a:"los",
+exp:"The books → masculine plural."},
+
+{q:"___ chicas",o:["el","la","los","las"],a:"las",
+exp:"The girls → feminine plural."},
+
+{q:"___ coche",o:["el","la","los","las"],a:"el",
+exp:"The car → masculine."},
+
+{q:"___ mesas",o:["el","la","los","las"],a:"las",
+exp:"The tables → feminine plural."},
+
+/* DIRECTIONS (4) */
+{q:"a la ___ (right)",o:["izquierda","derecha","arriba","abajo"],a:"derecha",
+exp:"To the right."},
+
+{q:"a la izquierda =",o:["right","left","up","down"],a:"left",
+exp:"Means left."},
+
+{q:"ir ___ la derecha",o:["a","en","por","de"],a:"a",
+exp:"Go to the right."},
+
+{q:"arriba =",o:["up","down","left","right"],a:"up",
+exp:"Means up."},
+
+/* POSSESSIVE (3) */
+{q:"___ libro (my)",o:["mi","tu","su","nuestro"],a:"mi",
+exp:"My book."},
+
+{q:"___ casa (your)",o:["mi","tu","su","nuestra"],a:"tu",
+exp:"Your house (informal)."},
+
+{q:"___ amigo (his/her)",o:["mi","tu","su","nuestro"],a:"su",
+exp:"His/her friend."},
+
+/* REFLEXIVE (3) */
+{q:"Yo me ___ temprano",o:["levanto","levanta","levantar","levantas"],a:"levanto",
+exp:"I wake up early."},
+
+{q:"Ella se ___",o:["ducha","ducho","duchas","duchar"],a:"ducha",
+exp:"She showers."},
+
+{q:"Nosotros nos ___",o:["levantamos","levanta","levanto","levantar"],a:"levantamos",
+exp:"We wake up."},
+
+/* ORDINAL (3) */
+{q:"1st =",o:["uno","primero","primer","uno"],a:"primero",
+exp:"First."},
+
+{q:"2nd =",o:["dos","segundo","segund","dos"],a:"segundo",
+exp:"Second."},
+
+{q:"3rd =",o:["tres","tercero","tercer","tres"],a:"tercero",
+exp:"Third."},
+
+/* PRONOMINAL (3) */
+{q:"Me ___ a las 7",o:["levanto","levanta","levantas","levantar"],a:"levanto",
+exp:"I get up at 7."},
+
+{q:"Se ___ temprano",o:["duerme","duermo","duermes","dormir"],a:"duerme",
+exp:"He sleeps early."},
+
+{q:"Nos ___",o:["acostamos","acuesta","acuesto","acostar"],a:"acostamos",
+exp:"We go to bed."},
+
+/* TIME (3) */
+{q:"Son las ___ (3:00)",o:["tres","tre","treses","tercer"],a:"tres",
+exp:"It is 3:00."},
+
+{q:"Es la ___ (1:00)",o:["una","uno","un","primera"],a:"una",
+exp:"It is 1:00."},
+
+{q:"2:30 =",o:["dos y media","dos media","dos y medio","dos mitad"],a:"dos y media",
+exp:"2:30 → half past two."},
+
+/* IRREGULAR (3) */
+{q:"Yo ___ (ir)",o:["voy","vas","va","ir"],a:"voy",
+exp:"I go."},
+
+{q:"Yo ___ (tener)",o:["tengo","tienes","tiene","tener"],a:"tengo",
+exp:"I have."},
+
+{q:"Yo ___ (ser)",o:["soy","eres","es","ser"],a:"soy",
+exp:"I am."},
+
+/* REGULAR (2) */
+{q:"Yo ___ (hablar)",o:["hablo","hablas","habla","hablar"],a:"hablo",
+exp:"I speak."},
+
+{q:"Tú ___ (comer)",o:["como","comes","come","comer"],a:"comes",
+exp:"You eat."},
+
+/* DAYS (2) */
+{q:"Tuesday =",o:["lunes","martes","miércoles","jueves"],a:"martes",
+exp:"Tuesday."},
+
+{q:"Sunday =",o:["domingo","sábado","viernes","lunes"],a:"domingo",
+exp:"Sunday."},
+
+/* MUY VS MUCHO (2) */
+{q:"Ella es ___ alta",o:["muy","mucho","mucha","muchos"],a:"muy",
+exp:"She is very tall."},
+
+{q:"Tengo ___ dinero",o:["muy","mucho","mucha","muchos"],a:"mucho",
+exp:"I have a lot of money."},
+
+/* ADJECTIVES (2) */
+{q:"Casa blanca =",o:["white house","red house","big house","small house"],a:"white house",
+exp:"Blanca = white."},
+
+{q:"Niño alto =",o:["tall boy","short boy","big boy","young boy"],a:"tall boy",
+exp:"Alto = tall."},
+
+/* HAY (2) */
+{q:"___ estudiantes en clase",o:["hay","es","son","está"],a:"hay",
+exp:"There are students."},
+
+{q:"___ un libro",o:["hay","es","son","está"],a:"hay",
+exp:"There is a book."},
+
+/* COLORS */
+{q:"Rojo =",o:["red","blue","green","black"],a:"red",
+exp:"Red."},
+
+/* GREETING */
+{q:"Buenos días =",o:["Good morning","Good night","Hello","Bye"],a:"Good morning",
+exp:"Greeting."},
+
+/* DEMONYM */
+{q:"Español =",o:["Spanish person","French","Indian","Italian"],a:"Spanish person",
+exp:"Person from Spain."},
+
+/* PROFESSION */
+{q:"Doctor =",o:["doctor","teacher","engineer","lawyer"],a:"doctor",
+exp:"Same meaning."},
+
+/* MONTH */
+{q:"Enero =",o:["January","February","March","April"],a:"January",
+exp:"Month name."}
+
+];
+
+let index = 0;
+let score = 0;
+
+function loadQuestion() {
+    let q = questions[index];
+    document.getElementById("question").innerText = q.q;
+    document.getElementById("options").innerHTML = "";
+    document.getElementById("result").innerHTML = "";
+
+    q.o.forEach(opt => {
+        let btn = document.createElement("button");
+        btn.innerText = opt;
+        btn.onclick = () => checkAnswer(btn, opt);
+        document.getElementById("options").appendChild(btn);
+    });
+}
+
+function checkAnswer(btn, selected) {
+    let q = questions[index];
+    let result = document.getElementById("result");
+
+    if (selected === q.a) {
+        btn.classList.add("correct");
+        score++;
+        result.innerHTML = "✅ Correct<br><b>Explanation:</b> " + q.exp;
+    } else {
+        btn.classList.add("wrong");
+        result.innerHTML = "❌ Wrong (Correct: " + q.a + ")<br><b>Explanation:</b> " + q.exp;
+    }
+
+    document.getElementById("score").innerText = "Score: " + score;
+}
+
+document.getElementById("next").onclick = () => {
+    index++;
+    if (index < questions.length) {
+        loadQuestion();
+    } else {
+        document.querySelector(".container").innerHTML =
+        "<h2>Finished 🎉</h2><p>Your Score: " + score + "/" + questions.length + "</p>";
+    }
+};
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
